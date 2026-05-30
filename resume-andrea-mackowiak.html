@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Andreza Mackowiak – WordPress Developer</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap"
+    rel="stylesheet" />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --accent: #2563EB;
+      --accent-light: #EFF6FF;
+      --dark: #0F172A;
+      --mid: #334155;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --bg: #F8FAFC;
+      --white: #FFFFFF;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--dark);
+      font-size: 14px;
+      line-height: 1.6;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .page {
+      max-width: 920px;
+      margin: 40px auto;
+      background: var(--white);
+      box-shadow: 0 4px 40px rgba(0, 0, 0, 0.10);
+      border-radius: 12px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 270px 1fr;
+    }
+
+    /* ---- SIDEBAR ---- */
+    .sidebar {
+      background: var(--dark);
+      color: #CBD5E1;
+      padding: 40px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .avatar-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+    }
+
+    .avatar {
+      width: 86px;
+      height: 86px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Syne', sans-serif;
+      font-size: 28px;
+      color: white;
+      font-weight: 800;
+      letter-spacing: -1px;
+      border: 3px solid #1E3A8A;
+    }
+
+    .sidebar-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.2;
+    }
+
+    .sidebar-title {
+      font-size: 11px;
+      color: #93C5FD;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 500;
+      margin-top: 5px;
+    }
+
+    .sidebar-section {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sidebar-label {
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #475569;
+      font-weight: 600;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #1E293B;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 12px;
+      color: #94A3B8;
+    }
+
+    .contact-item a {
+      color: #93C5FD;
+      text-decoration: none;
+      word-break: break-all;
+    }
+
+    .contact-icon {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      opacity: 0.7;
+    }
+
+    .skill-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .skill-category {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #64748B;
+      margin-top: 5px;
+      margin-bottom: 2px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .tag {
+      background: #1E293B;
+      color: #94A3B8;
+      font-size: 10.5px;
+      padding: 3px 7px;
+      border-radius: 4px;
+      border: 1px solid #334155;
+    }
+
+    .tag.highlight {
+      background: #1E3A8A;
+      color: #93C5FD;
+      border-color: #1D4ED8;
+    }
+
+    /* ---- MAIN ---- */
+    .main {
+      padding: 38px 34px;
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+    }
+
+    .main-header {
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 16px;
+    }
+
+    .main-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--dark);
+      line-height: 1.1;
+      letter-spacing: -0.5px;
+    }
+
+    .main-title {
+      font-size: 14px;
+      color: var(--accent);
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    .main-location {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .summary {
+      font-size: 13px;
+      color: var(--mid);
+      line-height: 1.75;
+      background: var(--accent-light);
+      padding: 13px 15px;
+      border-left: 3px solid var(--accent);
+      border-radius: 0 6px 6px 0;
+    }
+
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .section-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* Experience */
+    .exp-item {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 3px 16px;
+      margin-bottom: 20px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .exp-item:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .exp-role {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--dark);
+    }
+
+    .exp-date {
+      font-size: 11.5px;
+      color: var(--muted);
+      white-space: nowrap;
+      text-align: right;
+      font-weight: 500;
+      padding-top: 2px;
+    }
+
+    .exp-company {
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 600;
+      grid-column: 1;
+    }
+
+    .exp-location {
+      font-size: 11px;
+      color: var(--muted);
+      grid-column: 1 / -1;
+      margin-top: 1px;
+    }
+
+    .exp-list {
+      grid-column: 1 / -1;
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .exp-list li {
+      font-size: 12.5px;
+      color: var(--mid);
+      list-style: none;
+      position: relative;
+      padding-left: 14px;
+    }
+
+    .exp-list li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-size: 10px;
+      top: 3px;
+    }
+
+    /* Portfolio */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 11px;
+    }
+
+    .portfolio-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .portfolio-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .portfolio-site {
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--dark);
+    }
+
+    .portfolio-url {
+      font-size: 11px;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .portfolio-desc {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .portfolio-badge {
+      display: inline-block;
+      background: var(--accent-light);
+      color: var(--accent);
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 3px;
+      margin-top: 2px;
+      width: fit-content;
+    }
+
+    /* Education */
+    .edu-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .edu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .edu-degree {
+      font-weight: 600;
+      font-size: 13.5px;
+      color: var(--dark);
+    }
+
+    .edu-school {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .edu-year {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    @media print {
+      body {
+        background: white;
+        font-size: 12px;
+      }
+
+      .page {
+        margin: 0;
+        box-shadow: none;
+        border-radius: 0;
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+      <div class="avatar-wrap">
+        <div class="avatar">AM</div>
+        <div>
+          <div class="sidebar-name">Andreza<br />Mackowiak</div>
+          <div class="sidebar-title">Web Developer</div>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-label">Contact</div>
+        <div class="contact-item">
+          <svg class="contact-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+            <polyline points="22,6 12,13 2,6" />
+          </svg>
+          <span>Mackowiakandreza@gmail.com</span>
+        </div>
+        <div class="contact-item">
+          <svg class="contact-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path
+              d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012 .18h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z" />
+          </svg>
+          <span>+1 (309) 922-9191</span>
+        </div>
+        <div class="contact-item">
+          <svg class="contact-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z" />
+            <rect x="2" y="9" width="4" height="12" />
+            <circle cx="4" cy="4" r="2" />
+          </svg>
+          <a href="https://linkedin.com/in/andrezamackowiak" target="_blank">linkedin.com/in/andrezamackowiak</a>
+        </div>
+        <div class="contact-item">
+          <svg class="contact-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="2" y1="12" x2="22" y2="12" />
+            <path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z" />
+          </svg>
+          <span>Illinois, United States</span>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-label">Technical Skills</div>
+        <div class="skill-group">
+
+          <div class="skill-category">Languages</div>
+          <div class="tags">
+            <span class="tag highlight">HTML5</span>
+            <span class="tag highlight">CSS3</span>
+            <span class="tag highlight">JavaScript</span>
+            <span class="tag highlight">PHP</span>
+          </div>
+
+          <div class="skill-category">WordPress Ecosystem</div>
+          <div class="tags">
+            <span class="tag">Elementor Pro</span>
+            <span class="tag">Gutenverse</span>
+            <span class="tag">Enfold</span>
+            <span class="tag">JetEngine</span>
+            <span class="tag">Slider Revolution</span>
+            <span class="tag">WooCommerce</span>
+            <span class="tag">ACF</span>
+            <span class="tag">WP Rocket</span>
+            <span class="tag">FlyingPress</span>
+          </div>
+
+          <div class="skill-category">Design &amp; Dev Tools</div>
+          <div class="tags">
+            <span class="tag">Figma</span>
+            <span class="tag">Adobe Suite</span>
+            <span class="tag">Git</span>
+            <span class="tag">Docker</span>
+
+            <span class="tag">cPanel</span>
+            <span class="tag">Cloudflare</span>
+          </div>
+
+          <div class="skill-category">Analytics</div>
+          <div class="tags">
+            <span class="tag">Google Analytics</span>
+            <span class="tag">Google Tag Manager</span>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-label">Strengths</div>
+        <div class="tags">
+          <span class="tag">Responsive Design</span>
+          <span class="tag">Performance Optimization</span>
+          <span class="tag">UI/UX Implementation</span>
+          <span class="tag">Cross-browser Testing</span>
+          <span class="tag">Client Communication</span>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+      <div class="main-header">
+        <div class="main-name">Andreza Mackowiak</div>
+        <div class="main-title"> Web Developer</div>
+        <div class="main-location">Illinois, United States</div>
+      </div>
+
+      <p class="summary">
+        Creative-technologist-turned-developer with a Master's in Creative Technologies and nearly 2 years of
+        professional WordPress development experience. I bridge the gap between design and code — building fast,
+        accessible, and visually polished websites for real clients. Experienced with the full stack of modern WordPress
+        development, from custom Elementor builds and WooCommerce stores to performance tuning, server management, and
+        REST API integrations.
+      </p>
+
+      <!-- Experience -->
+      <section>
+        <div class="section-title">Experience</div>
+
+        <div class="exp-item">
+          <div class="exp-role">Associate WordPress Developer</div>
+          <div class="exp-date">Aug 2024 – Present</div>
+          <div class="exp-company">SPARK Business Works</div>
+          <div class="exp-location">Michigan, United States · Remote - Full-time</div>
+          <ul class="exp-list">
+            <li>Design and develop WordPress websites for clients across multiple industries using Elementor Pro,
+              Gutenverse, Enfold, and custom themes</li>
+            <li>Write custom CSS and JavaScript to extend theme and plugin functionality beyond out-of-the-box
+              capabilities</li>
+            <li>Configure and maintain WooCommerce stores including product pages, checkout flows, and payment gateway
+              integrations</li>
+            <li>Set up Docker-based local development environments for safe, reproducible client site development</li>
+            <li>Implement tracking and analytics using Google Analytics and Google Tag Manager</li>
+            <li>Manage DNS, SSL certificates, and site performance through Cloudflare and WP Rocket</li>
+            <li>Translate Figma and Adobe Creative Suite designs into pixel-perfect, fully responsive layouts</li>
+            <li>Handle site migrations, database management, and server administration via cPanel and Cloudways</li>
+            <li>SEO & Accessibility - Technical SEO, ADA Accessibility Best Practices, Content Optimization, and
+              Website Audits</li>
+          </ul>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-role">Creative Media Specialist</div>
+          <div class="exp-date">May 2022 – Aug 2024</div>
+          <div class="exp-company">Business Builders Marketing</div>
+          <div class="exp-location">Bloomington, Illinois · Full-time</div>
+          <ul class="exp-list">
+            <li>Produced digital content and creative assets supporting marketing campaigns for multiple clients</li>
+            <li>Collaborated cross-functionally with design and strategy teams to deliver cohesive brand experiences
+            </li>
+            <li>Developed hands-on experience with web content management, visual storytelling, and digital publishing
+              workflows</li>
+          </ul>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-role">Graduate Assistant – Web Designer</div>
+          <div class="exp-date">Jan 2021 – Dec 2022</div>
+          <div class="exp-company">Illinois State University – Office of Technology Solutions</div>
+          <div class="exp-location">Normal, Illinois · On-site</div>
+          <ul class="exp-list">
+            <li>Designed and maintained web properties for the university's technology division</li>
+            <li>Applied UX and accessibility best practices to improve the usability of institutional web content</li>
+            <li>Gained foundational experience in web development workflows within a collaborative institutional
+              environment</li>
+          </ul>
+        </div>
+
+      </section>
+
+      <!-- Portfolio -->
+      <section>
+        <div class="section-title">Portfolio Highlights</div>
+        <div class="portfolio-grid">
+
+          <div class="portfolio-card">
+            <div class="portfolio-dot"></div>
+            <div class="portfolio-site">ROC Carbon</div>
+            <a class="portfolio-url" href="https://www.roccarbon.com" target="_blank">roccarbon.com</a>
+            <div class="portfolio-desc">Full redesign for a 60+ year industrial manufacturer. Focused on clear product
+              communication and lead generation using Elementor Pro.</div>
+            <span class="portfolio-badge">Redesign · Elementor Pro</span>
+          </div>
+
+          <div class="portfolio-card">
+            <div class="portfolio-dot"></div>
+            <div class="portfolio-site">Axis Builders</div>
+            <a class="portfolio-url" href="https://www.axis-builders.com" target="_blank">axis-builders.com</a>
+            <div class="portfolio-desc">Ongoing development and maintenance for a Houston construction firm serving
+              faith-based and commercial clients.</div>
+            <span class="portfolio-badge">Development · Maintenance</span>
+          </div>
+
+          <div class="portfolio-card">
+            <div class="portfolio-dot"></div>
+            <div class="portfolio-site">KCSA</div>
+            <a class="portfolio-url" href="https://kcsa.org" target="_blank">kcsa.org</a>
+            <div class="portfolio-desc">Ongoing maintenance for Kalamazoo Christian School Association, managing
+              content, performance, and plugin updates.</div>
+            <span class="portfolio-badge">Maintenance · WordPress</span>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Education -->
+      <section>
+        <div class="section-title">Education</div>
+        <div class="edu-grid">
+
+          <div class="edu-item">
+            <div>
+              <div class="edu-degree">Master's Degree, Creative Technologies</div>
+              <div class="edu-school">Illinois State University</div>
+            </div>
+            <div class="edu-year">2021 – 2022</div>
+          </div>
+
+          <div class="edu-item">
+            <div>
+              <div class="edu-degree">Bachelor's Degree, Advertising</div>
+              <div class="edu-school">UNINASSAU - Brazil</div>
+            </div>
+            <div class="edu-year"> 2004 – 2008</div>
+
+          </div>
+
+        </div>
+      </section>
+
+
+
+      <!-- Language -->
+      <section>
+        <div class="section-title">Languages</div>
+        <div class="edu-grid">
+
+          <div class="edu-item">
+            <div>
+              <div class="edu-degree">Portugues (Native Language)</div>
+
+
+
+              <div class="edu-item">
+                <div>
+                  <div class="edu-degree">English - Full Professional Proficiency</div>
+
+
+
+                </div>
+
+      </section>
+
+    </main>
+  </div>
+</body>
+
+</html>
